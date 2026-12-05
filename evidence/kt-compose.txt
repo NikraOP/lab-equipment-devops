@@ -1,0 +1,28 @@
+КТ Compose — фактическая проверка
+Команда запуска: docker compose up -d
+docker compose ps:
+NAME                           IMAGE                        COMMAND                  SERVICE        CREATED          STATUS                    PORTS
+lab-equipment-audit-1          lab-equipment-audit          "/__cacert_entrypoin…"   audit          30 seconds ago   Up 22 seconds (healthy)   8080/tcp
+lab-equipment-db-1             postgres:16                  "docker-entrypoint.s…"   db             30 seconds ago   Up 28 seconds (healthy)   5432/tcp
+lab-equipment-equipment-1      lab-equipment-equipment      "/__cacert_entrypoin…"   equipment      30 seconds ago   Up 21 seconds (healthy)   8080/tcp
+lab-equipment-gateway-1        nginx:stable-alpine          "/docker-entrypoint.…"   gateway        29 seconds ago   Up 9 seconds              0.0.0.0:8080->8080/tcp, [::]:8080->8080/tcp
+lab-equipment-redis-1          redis:7-alpine               "docker-entrypoint.s…"   redis          30 seconds ago   Up 27 seconds (healthy)   6379/tcp
+lab-equipment-reservations-1   lab-equipment-reservations   "/__cacert_entrypoin…"   reservations   30 seconds ago   Up 15 seconds (healthy)   8080/tcp
+
+CRUD и межсервисный запрос:
+Gateway: ok
+Equipment CRUD: create=2, read=ok, update=ok, delete=ok
+Reservation: id=2, equipmentId=2
+Audit: event for fbd842bd found
+All API checks passed.
+
+Бронирование до docker compose down:
+{"id":2,"equipmentId":2,"borrower":"Студент-fbd842bd","status":"active","createdAt":"2026-12-05 07:25:18.482338+00"}
+
+Бронирование после docker compose down и docker compose up -d:
+{"id":2,"equipmentId":2,"borrower":"Студент-fbd842bd","status":"active","createdAt":"2026-12-05 07:25:18.482338+00"}
+
+Содержимое Redis-кэша после GET /api/equipment:
+[{"id":2,"name":"Микроскоп-обновлён-fbd842bd","category":"Оптика","available":true}]
+
+Логи сервисов: compose-logs.txt

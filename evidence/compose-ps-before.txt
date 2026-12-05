@@ -1,0 +1,7 @@
+NAME                           IMAGE                        COMMAND                  SERVICE        CREATED         STATUS                   PORTS
+lab-equipment-audit-1          lab-equipment-audit          "/__cacert_entrypoin…"   audit          2 minutes ago   Up 2 minutes (healthy)   8080/tcp
+lab-equipment-db-1             postgres:16                  "docker-entrypoint.s…"   db             2 minutes ago   Up 2 minutes (healthy)   5432/tcp
+lab-equipment-equipment-1      lab-equipment-equipment      "/__cacert_entrypoin…"   equipment      2 minutes ago   Up 2 minutes (healthy)   8080/tcp
+lab-equipment-gateway-1        nginx:stable-alpine          "/docker-entrypoint.…"   gateway        2 minutes ago   Up 2 minutes             0.0.0.0:8080->8080/tcp, [::]:8080->8080/tcp
+lab-equipment-redis-1          redis:7-alpine               "docker-entrypoint.s…"   redis          2 minutes ago   Up 2 minutes (healthy)   6379/tcp
+lab-equipment-reservations-1   lab-equipment-reservations   "/__cacert_entrypoin…"   reservations   2 minutes ago   Up 2 minutes (healthy)   8080/tcp

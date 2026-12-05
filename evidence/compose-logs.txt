@@ -1,0 +1,48 @@
+equipment-1     | GET /health -> 200
+audit-1         | GET /health -> 200
+db-1            | 2026-12-05 07:22:50.563 UTC [55] LOG:  database system is shut down
+db-1            |  done
+equipment-1     | GET /health -> 200
+audit-1         | GET /health -> 200
+equipment-1     | POST /equipment -> 201
+equipment-1     | GET /equipment/2 -> 200
+db-1            | server stopped
+equipment-1     | PUT /equipment/2 -> 200
+db-1            | 
+equipment-1     | GET /equipment/2 -> 200
+db-1            | PostgreSQL init process complete; ready for start up.
+equipment-1     | POST /equipment -> 201
+reservations-1  | GET /health -> 200
+db-1            | 
+db-1            | 2026-12-05 07:22:50.690 UTC [1] LOG:  starting PostgreSQL 16.16 (Debian 16.16-1.pgdg13+1) on x86_64-pc-linux-gnu, compiled by gcc (Debian 14.2.0-19) 14.2.0, 64-bit
+db-1            | 2026-12-05 07:22:50.692 UTC [1] LOG:  listening on IPv4 address "0.0.0.0", port 5432
+audit-1         | GET /health -> 200
+equipment-1     | DELETE /equipment/3 -> 200
+equipment-1     | GET /equipment/2 -> 200
+db-1            | 2026-12-05 07:22:50.692 UTC [1] LOG:  listening on IPv6 address "::", port 5432
+equipment-1     | GET /health -> 200
+equipment-1     | GET /health -> 200
+db-1            | 2026-12-05 07:22:50.704 UTC [1] LOG:  listening on Unix socket "/var/run/postgresql/.s.PGSQL.5432"
+db-1            | 2026-12-05 07:22:50.720 UTC [71] LOG:  database system was shut down at 2026-12-05 07:22:50 UTC
+db-1            | 2026-12-05 07:22:50.736 UTC [1] LOG:  database system is ready to accept connections
+equipment-1     | GET /health -> 200
+reservations-1  | GET /health -> 200
+audit-1         | GET /health -> 200
+audit-1         | GET /health -> 200
+audit-1         | GET /health -> 200
+audit-1         | GET /health -> 200
+reservations-1  | GET /health -> 200
+reservations-1  | GET /health -> 200
+reservations-1  | GET /health -> 200
+reservations-1  | GET /health -> 200
+reservations-1  | GET /health -> 200
+audit-1         | GET /health -> 200
+reservations-1  | GET /health -> 200
+audit-1         | POST /events -> 201
+audit-1         | GET /events -> 200
+audit-1         | GET /health -> 200
+audit-1         | GET /health -> 200
+reservations-1  | Audit service response: 201
+reservations-1  | POST /reservations -> 201
+reservations-1  | GET /health -> 200
+reservations-1  | GET /health -> 200

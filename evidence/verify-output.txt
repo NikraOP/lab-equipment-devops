@@ -1,0 +1,5 @@
+Gateway: ok
+Equipment CRUD: create=2, read=ok, update=ok, delete=ok
+Reservation: id=2, equipmentId=2
+Audit: event for fbd842bd found
+All API checks passed.
