@@ -1,0 +1,7 @@
+.idea/
+*.class
+*.log
+*.tmp
+.env
+evidence/runtime/
+
