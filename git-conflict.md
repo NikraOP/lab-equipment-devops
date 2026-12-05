@@ -13,4 +13,4 @@
 
 > Основной сценарий: лаборант регистрирует прибор в каталоге, студент бронирует доступный прибор, а журнал фиксирует создание брони.
 
-Проверка локальной истории: `git log --graph --oneline --all` и `git show --summary 68b921c`. После публикации репозитория на GitHub нужно открыть **Insights → Network** и сохранить ссылку или снимок графа для сдачи КТ.
+Проверка локальной истории: `git log --graph --oneline --all` и `git show --summary 68b921c`. Граф GitHub: [Insights → Network](https://github.com/NikraOP/lab-equipment-devops/network).
