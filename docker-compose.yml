@@ -1,0 +1,90 @@
+name: lab-equipment
+
+services:
+  db:
+    image: postgres:16
+    environment:
+      POSTGRES_DB: app
+      POSTGRES_USER: postgres
+      POSTGRES_PASSWORD: ${DB_PASSWORD:-lab1234}
+    volumes:
+      - db_data:/var/lib/postgresql/data
+    networks: [appnet]
+    healthcheck:
+      test: ["CMD-SHELL", "pg_isready -U postgres -d app"]
+      interval: 5s
+      timeout: 3s
+      retries: 20
+
+  redis:
+    image: redis:7-alpine
+    networks: [appnet]
+    healthcheck:
+      test: ["CMD", "redis-cli", "ping"]
+      interval: 5s
+      timeout: 3s
+      retries: 10
+
+  audit:
+    build:
+      context: .
+      dockerfile: services/audit/Dockerfile
+    environment: &db-env
+      DB_URL: jdbc:postgresql://db:5432/app
+      DB_USER: postgres
+      DB_PASSWORD: ${DB_PASSWORD:-lab1234}
+      PORT: 8080
+    depends_on:
+      db: {condition: service_healthy}
+    networks: [appnet]
+    healthcheck: &api-health
+      test: ["CMD", "wget", "-q", "-O", "/dev/null", "http://127.0.0.1:8080/health"]
+      interval: 5s
+      timeout: 3s
+      retries: 20
+
+  equipment:
+    build:
+      context: .
+      dockerfile: services/equipment/Dockerfile
+    environment:
+      <<: *db-env
+      CACHE_HOST: redis
+    depends_on:
+      db: {condition: service_healthy}
+      redis: {condition: service_healthy}
+    networks: [appnet]
+    healthcheck: *api-health
+
+  reservations:
+    build:
+      context: .
+      dockerfile: services/reservations/Dockerfile
+    environment:
+      <<: *db-env
+      EQUIPMENT_URL: http://equipment:8080
+      AUDIT_URL: http://audit:8080
+    depends_on:
+      db: {condition: service_healthy}
+      equipment: {condition: service_healthy}
+      audit: {condition: service_healthy}
+    networks: [appnet]
+    healthcheck: *api-health
+
+  gateway:
+    image: nginx:stable-alpine
+    ports:
+      - "8080:8080"
+    volumes:
+      - ./gateway/nginx.conf:/etc/nginx/conf.d/default.conf:ro
+    depends_on:
+      equipment: {condition: service_healthy}
+      reservations: {condition: service_healthy}
+      audit: {condition: service_healthy}
+    networks: [appnet]
+
+networks:
+  appnet:
+
+volumes:
+  db_data:
