@@ -1,0 +1,27 @@
+Финальный проект — фактическая проверка
+Сервисы: gateway, equipment, reservations, audit, db, redis
+Статус контейнеров:
+NAME                           IMAGE                        COMMAND                  SERVICE        CREATED          STATUS                    PORTS
+lab-equipment-audit-1          lab-equipment-audit          "/__cacert_entrypoin…"   audit          30 seconds ago   Up 22 seconds (healthy)   8080/tcp
+lab-equipment-db-1             postgres:16                  "docker-entrypoint.s…"   db             30 seconds ago   Up 28 seconds (healthy)   5432/tcp
+lab-equipment-equipment-1      lab-equipment-equipment      "/__cacert_entrypoin…"   equipment      30 seconds ago   Up 21 seconds (healthy)   8080/tcp
+lab-equipment-gateway-1        nginx:stable-alpine          "/docker-entrypoint.…"   gateway        29 seconds ago   Up 9 seconds              0.0.0.0:8080->8080/tcp, [::]:8080->8080/tcp
+lab-equipment-redis-1          redis:7-alpine               "docker-entrypoint.s…"   redis          30 seconds ago   Up 27 seconds (healthy)   6379/tcp
+lab-equipment-reservations-1   lab-equipment-reservations   "/__cacert_entrypoin…"   reservations   30 seconds ago   Up 15 seconds (healthy)   8080/tcp
+
+Прибор после перезапуска:
+{"id":2,"name":"Микроскоп-обновлён-fbd842bd","category":"Оптика","available":true}
+Бронирование после перезапуска:
+{"id":2,"equipmentId":2,"borrower":"Студент-fbd842bd","status":"active","createdAt":"2026-12-05 07:25:18.482338+00"}
+Событие, отправленное reservations в audit по HTTP:
+{"id":2,"type":"reservation.created","detail":"Equipment 2 reserved by Студент-fbd842bd","createdAt":"2026-12-05 07:25:18.590598+00"}
+Сценарий CRUD:
+Gateway: ok
+Equipment CRUD: create=2, read=ok, update=ok, delete=ok
+Reservation: id=2, equipmentId=2
+Audit: event for fbd842bd found
+All API checks passed.
+
+КТ Контейнер: kt-container.txt
+КТ Compose: kt-compose.txt
+C4: docs/architecture.drawio и три PNG

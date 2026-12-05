@@ -1,0 +1,1 @@
+{"id":2,"equipmentId":2,"borrower":"Студент-fbd842bd","status":"active","createdAt":"2026-12-05 07:25:18.482338+00"}
