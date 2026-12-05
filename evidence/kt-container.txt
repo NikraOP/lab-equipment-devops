@@ -1,0 +1,16 @@
+КТ Контейнер — фактическая проверка
+Команда: docker build -t lab-equipment-standalone .
+Команда: docker run -d --name lab-equipment-standalone -p 8080:8080 lab-equipment-standalone
+docker ps:
+NAMES                      IMAGE                      PORTS                                         STATUS
+lab-equipment-standalone   lab-equipment-standalone   0.0.0.0:8080->8080/tcp, [::]:8080->8080/tcp   Up 9 seconds
+GET /health:
+{"status":"ok"}
+GET /equipment:
+[{"id":1,"name":"Микроскоп","category":"Оптика"}]
+docker logs:
+Standalone equipment API listening on 8080
+GET /health -> 200
+GET /equipment -> 200
+Picked up JAVA_TOOL_OPTIONS: -Xms16m -Xmx96m -XX:ActiveProcessorCount=2
+
