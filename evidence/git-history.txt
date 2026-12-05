@@ -1,0 +1,24 @@
+* a82790e docs: document actual Git merge conflict and resolution
+*   68b921c merge: resolve project scenario conflict
+|\  
+| * 97db91f docs: clarify booking and audit step
+* |   d421dc0 merge: catalog scenario
+|\ \  
+| |/  
+|/|   
+| * f82080b docs: clarify catalog step in project scenario
+|/  
+*   4c5258c merge: microservice application and checks
+|\  
+| * db40de1 test: add Windows verification script and runtime evidence
+| * b800640 feat: add equipment reservations and audit services with Compose
+|/  
+*   662eda2 merge: architecture diagrams
+|\  
+| * 96fab89 docs: add editable C4 architecture diagrams and defense notes
+|/  
+*   825c6b6 merge: standalone container exercise
+|\  
+| * 8e772a0 feat: add standalone equipment API and Dockerfile
+|/  
+* 8d1471f docs: define laboratory equipment project and API plan

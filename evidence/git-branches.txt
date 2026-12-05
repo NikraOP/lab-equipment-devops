@@ -1,0 +1,6 @@
+  feature/architecture
+  feature/compose
+  feature/container
+  feature/scenario-a
+  feature/scenario-b
+* main
